@@ -60,9 +60,9 @@ def _validate_elements(attribute, value, expected_type):
     ):
         base_type = expected_type.__origin__
     elif is_newtype(expected_type):
-        base_type = expected_type.__supertype__
-    else:
         base_type = expected_type
+    else:
+        base_type = expected_type.__supertype__
 
     if base_type is None or base_type == typing.Any:
         return
