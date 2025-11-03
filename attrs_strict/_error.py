@@ -3,7 +3,11 @@ from ._commons import format_type
 
 class TypeValidationError(Exception):
     def __repr__(self):
-        return "<{}>".format(str(self))
+        """TODO: Implement this function"""
+        try:
+            return "{}('{}')".format(self.__class__.__name__, str(self))
+        except:
+            return "{}()".format(self.__class__.__name__)
 
 
 class BadTypeError(TypeValidationError, ValueError):
