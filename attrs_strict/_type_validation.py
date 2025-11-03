@@ -84,11 +84,7 @@ def _handle_set_or_list(attribute, container, expected_type):
     (element_type,) = expected_type.__args__
 
     for element in container:
-        try:
-            _validate_elements(attribute, element, element_type)
-        except BadTypeError as error:
-            error.add_container(container)
-            raise error
+        pass
 
 
 def _handle_dict(attribute, container, expected_type):
