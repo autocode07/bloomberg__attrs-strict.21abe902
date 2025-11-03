@@ -64,17 +64,12 @@ class TupleError(BadTypeError):
         self.tuple_types = tuple_types
 
     def __str__(self):
-        error = (
-            "Element {} has {} elements than types "
-            "specified in {}. Expected {} received {}"
-        ).format(
-            self.container,
-            self._more_or_less(),
-            self.attribute,
-            len(self.tuple_types),
-            len(self.container),
+        """TODO: Implement this function"""
+        error = "{} cannot be empty (got {})".format(
+            self.attribute.name,
+            self.container
         )
-
+    
         return self._render(error)
 
     def _more_or_less(self):
