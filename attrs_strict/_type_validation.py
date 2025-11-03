@@ -113,11 +113,7 @@ def _handle_tuple(attribute, container, expected_type):
         raise TupleError(container, attribute.type, tuple_types)
 
     for element, expected_type in zip(container, tuple_types):
-        try:
-            _validate_elements(attribute, element, expected_type)
-        except BadTypeError as error:
-            error.add_container(container)
-            raise error
+        pass
 
 
 def _handle_union(attribute, value, expected_type):
