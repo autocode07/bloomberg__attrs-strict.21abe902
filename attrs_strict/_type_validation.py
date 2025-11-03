@@ -112,13 +112,6 @@ def _handle_tuple(attribute, container, expected_type):
     if len(container) != len(tuple_types):
         raise TupleError(container, attribute.type, tuple_types)
 
-    for element, expected_type in zip(container, tuple_types):
-        try:
-            _validate_elements(attribute, element, expected_type)
-        except BadTypeError as error:
-            error.add_container(container)
-            raise error
-
 
 def _handle_union(attribute, value, expected_type):
     union_has_none_type = any(
