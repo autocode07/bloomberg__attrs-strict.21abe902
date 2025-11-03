@@ -64,20 +64,11 @@ def _validate_elements(attribute, value, expected_type):
     else:
         base_type = expected_type
 
-    if base_type is None or base_type == typing.Any:
-        return
-
     if base_type != typing.Union and not isinstance(value, base_type):
         raise AttributeTypeError(value, attribute)
 
     if base_type in SimilarTypes.List:
         _handle_set_or_list(attribute, value, expected_type)
-    elif base_type in SimilarTypes.Dict:
-        _handle_dict(attribute, value, expected_type)
-    elif base_type in SimilarTypes.Tuple:
-        _handle_tuple(attribute, value, expected_type)
-    elif base_type == typing.Union:
-        _handle_union(attribute, value, expected_type)
 
 
 def _handle_set_or_list(attribute, container, expected_type):
