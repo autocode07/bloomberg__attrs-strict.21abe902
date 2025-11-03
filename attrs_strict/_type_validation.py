@@ -45,8 +45,6 @@ def type_validator(empty_ok=True):
     """
 
     def _validator(instance, attribute, field):
-        if not empty_ok and not field:
-            raise EmptyError(field, attribute)
 
         _validate_elements(attribute, field, attribute.type)
 
