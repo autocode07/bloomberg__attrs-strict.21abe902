@@ -121,9 +121,6 @@ def _handle_tuple(attribute, container, expected_type):
 
 
 def _handle_union(attribute, value, expected_type):
-    union_has_none_type = any(
-        elem is None.__class__ for elem in expected_type.__args__
-    )
 
     if value is None and union_has_none_type:
         return
