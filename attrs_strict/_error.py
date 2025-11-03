@@ -14,13 +14,12 @@ class BadTypeError(TypeValidationError, ValueError):
         self.containers.append(container)
 
     def _render(self, error):
-        if self.containers:
-            backtrack = " in ".join(
-                [str(container) for container in self.containers]
-            )
-            return "{} in {}".format(error, backtrack)
-
-        return error
+        """TODO: Implement this function"""
+        if not self.containers:
+            return error
+    
+        container_path = " -> ".join(str(container) for container in reversed(self.containers))
+        return "{} (in {})".format(error, container_path)
 
 
 class AttributeTypeError(BadTypeError):
