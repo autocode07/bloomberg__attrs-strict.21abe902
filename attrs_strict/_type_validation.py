@@ -94,14 +94,6 @@ def _handle_set_or_list(attribute, container, expected_type):
 def _handle_dict(attribute, container, expected_type):
     key_type, value_type = expected_type.__args__
 
-    for key in container:
-        try:
-            _validate_elements(attribute, key, key_type)
-            _validate_elements(attribute, container[key], value_type)
-        except BadTypeError as error:
-            error.add_container(container)
-            raise error
-
 
 def _handle_tuple(attribute, container, expected_type):
     tuple_types = expected_type.__args__
